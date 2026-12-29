@@ -17,8 +17,13 @@ export const site = {
     { country: 'India', address: '', mapsUrl: '' }, // TODO: Add the India office address and Google Maps link.
     { country: 'Oman', address: '', mapsUrl: '' }, // TODO: Add the Oman office address and Google Maps link.
   ],
-  // Approved WhatsApp number. The first entry is the default.
+  // Approved WhatsApp number. The WhatsApp buttons use the first entry.
   whatsappContacts: [{ label: 'WhatsApp', number: '+374 77 908199' }],
+  // Phone numbers shown in the footer only. These are not WhatsApp numbers.
+  phones: [
+    { label: 'Armenia', number: '+374 95 013370' },
+    { label: 'India', number: '+91 99839 25027' },
+  ],
   email: 'flyworldtours73@gmail.com', // Published on the client's Facebook page.
   openingHours: '', // TODO: Add confirmed opening hours.
   domain: '', // TODO: Add the production site origin for canonical and absolute Open Graph URLs.
@@ -69,16 +74,17 @@ export const copy = {
   whatsapp: 'WhatsApp',
   chat: 'Chat on WhatsApp',
   enquiry: 'Send an enquiry',
-  offices: 'Our offices',
+  emailLabel: 'Email',
   officeMap: 'Google Maps',
   officeMapTitle: 'Map showing the Flyworld office in Yerevan',
   officeDirections: 'Get directions',
-  officeListing: 'View on Yandex Maps',
+  officeListing: 'Yandex Maps',
   quickServices: 'Popular services',
   whereToFindUs: 'Visit our Armenia office',
   hours: 'Opening hours',
   footerNav: 'Explore',
   socialNav: 'Follow us',
+  phoneNav: 'Phone numbers',
   serviceAction: 'Ask about this service',
   photoCredits: 'Photo credits',
   photoEdits: 'Photographs resized for the web.',
@@ -102,7 +108,7 @@ export const copy = {
   },
   contact: {
     heading: 'Tell us what you need',
-    description: 'Share your plans and the kind of help you’re looking for.',
+    description: 'Message us on WhatsApp or send the form. Flyworld has offices in Armenia, India and Oman.',
   },
   footerDisclaimer: 'Flyworld Tours & Services provides assistance and guidance. Visa and residence decisions are made by the Armenian authorities, and approval or employment is not guaranteed.',
 }
@@ -125,6 +131,7 @@ export const quickServices = [
 ]
 
 export const formCopy = {
+  heading: 'Send an enquiry',
   instruction: 'Flyworld will use these details to respond to your enquiry. Please leave out passport numbers and other sensitive information.',
   submit: 'Submit enquiry',
   pending: 'Submitting…',

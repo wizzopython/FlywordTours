@@ -1,16 +1,18 @@
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { monasteryPhoto, heroPhoto, tourPhotos } from './src/data/photos.js'
+import { localApi } from './server/dev.js'
 import { copy, links, site } from './src/data/site.js'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   build: {
     rollupOptions: {
       input: [
         fileURLToPath(new URL('./index.html', import.meta.url)),
         fileURLToPath(new URL(`.${links.photoCredits}`, import.meta.url)),
+        fileURLToPath(new URL('./admin.html', import.meta.url)),
       ],
     },
   },
@@ -18,9 +20,15 @@ export default defineConfig({
     react(),
     tailwindcss(),
     {
+      name: 'local-api',
+      configureServer: (server) => useLocalApi(server, mode),
+      configurePreviewServer: (server) => useLocalApi(server, mode),
+    },
+    {
       name: 'site-metadata',
       transformIndexHtml(_, { path }) {
         if (path === links.photoCredits) return photoCreditsTags()
+        if (path === '/admin.html') return pageHeadTags('Enquiries')
         const origin = site.domain ? new URL('/', site.domain).href : ''
         const image = origin ? new URL(site.shareImage, origin).href : site.shareImage
         const schema = {
@@ -59,12 +67,24 @@ export default defineConfig({
       },
     },
   ],
-})
+}))
+
+function useLocalApi(server, mode) {
+  const env = loadEnv(mode, process.cwd(), ['ADMIN_', 'BLOB_', 'ENQUIRIES_'])
+  for (const [key, value] of Object.entries(env)) process.env[key] ??= value
+  server.middlewares.use(localApi)
+}
+
+function pageHeadTags(title) {
+  return [
+    { tag: 'title', children: escapeText(`${title} | ${site.name}`), injectTo: 'head' },
+    { tag: 'link', attrs: { rel: 'icon', href: site.favicon }, injectTo: 'head' },
+  ]
+}
 
 function photoCreditsTags() {
   return [
-    { tag: 'title', children: escapeText(`${copy.photoCredits} | ${site.name}`), injectTo: 'head' },
-    { tag: 'link', attrs: { rel: 'icon', href: site.favicon }, injectTo: 'head' },
+    ...pageHeadTags(copy.photoCredits),
     {
       tag: 'main',
       attrs: { class: 'wrap credits-page' },

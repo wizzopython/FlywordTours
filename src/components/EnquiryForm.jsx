@@ -74,6 +74,7 @@ export default function EnquiryForm() {
 
   return (
     <form className="enquiry-form" onSubmit={submit} noValidate aria-describedby="enquiry-instruction">
+      <h3>{copy.heading}</h3>
       <fieldset className="form-grid" disabled={status === 'pending'}>
         <Field name="name" label={copy.name} error={errors.name}>
           <input {...props('name')} type="text" maxLength={enquiryLimits.name} placeholder={copy.namePlaceholder} autoComplete="name" required />

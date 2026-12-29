@@ -9,45 +9,44 @@ export default function Contact() {
   const armenia = site.offices.find(({ country }) => country === 'Armenia')
   return (
     <section className="section contact" id={links.contact.slice(1)} tabIndex={-1} aria-labelledby="contact-title">
-      <div className="wrap contact-layout">
-        <div>
+      <div className="wrap">
+        <div className="contact-head">
           <div className="section-intro">
             <h2 id="contact-title">{copy.contact.heading}</h2>
             <p>{copy.contact.description}</p>
           </div>
-          <div className="contact-channels">
-            {site.whatsappContacts.map((contact) => {
-              const href = whatsappUrl(undefined, contact)
-              return href && (
-                <a key={contact.number} href={href} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon />{contact.label}
-                </a>
-              )
-            })}
-            {site.email && <a href={`mailto:${site.email}`}><Mail size={17} aria-hidden="true" />{site.email}</a>}
+          <ul className="contact-socials" aria-label={copy.socialNav}>
             {site.socials.map(({ label, url }) => (
-              <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight size={15} aria-hidden="true" /></a>
+              <li key={label}><a href={url} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight size={15} aria-hidden="true" /></a></li>
             ))}
-          </div>
-          {armenia?.mapsUrl && (
-            <div className="office-location">
-              <h3><MapPin size={20} aria-hidden="true" />{copy.whereToFindUs}</h3>
-              <p>{armenia.address}</p>
-              <iframe className="office-map" src={armenia.mapEmbedUrl} title={copy.officeMapTitle} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              <div className="office-actions">
-                <Button variant="light" href={armenia.mapsUrl} target="_blank" rel="noopener noreferrer">{copy.officeMap}<ArrowUpRight size={16} aria-hidden="true" /></Button>
-                <a href={armenia.directionsUrl} target="_blank" rel="noopener noreferrer">{copy.officeDirections}</a>
-                <a href={armenia.listingUrl} target="_blank" rel="noopener noreferrer">{copy.officeListing}</a>
-              </div>
-            </div>
-          )}
-          <h3 className="contact-subtitle"><MapPin size={18} aria-hidden="true" />{copy.offices}</h3>
-          <ul className="office-list">
-            {site.offices.map(({ country }) => <li key={country}>{country}</li>)}
           </ul>
-          {site.openingHours && <p>{copy.hours} · {site.openingHours}</p>}
         </div>
-        <EnquiryForm />
+        <ul className="contact-tiles">
+          {site.whatsappContacts.map((contact) => (
+            <li key={contact.number}>
+              <a href={whatsappUrl(undefined, contact)} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon /><span>{contact.label}<strong>{contact.number}</strong></span>
+              </a>
+            </li>
+          ))}
+          {site.email && (
+            <li><a href={`mailto:${site.email}`}><Mail aria-hidden="true" /><span>{copy.emailLabel}<strong>{site.email}</strong></span></a></li>
+          )}
+        </ul>
+        <div className="contact-layout">
+          <div className="office-location">
+            <h3>{copy.whereToFindUs}</h3>
+            <p><MapPin size={18} aria-hidden="true" />{armenia.address}</p>
+            <iframe className="office-map" src={armenia.mapEmbedUrl} title={copy.officeMapTitle} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <div className="office-actions">
+              <Button href={armenia.directionsUrl} target="_blank" rel="noopener noreferrer">{copy.officeDirections}</Button>
+              <Button variant="outline" href={armenia.mapsUrl} target="_blank" rel="noopener noreferrer">{copy.officeMap}</Button>
+              <Button variant="outline" href={armenia.listingUrl} target="_blank" rel="noopener noreferrer">{copy.officeListing}</Button>
+            </div>
+            {site.openingHours && <p>{copy.hours} · {site.openingHours}</p>}
+          </div>
+          <EnquiryForm />
+        </div>
       </div>
     </section>
   )

@@ -7,3 +7,4 @@ dist/
 !/.env.example
 /CODEX_PROMPT.md
 /*.ogg
+/data/
