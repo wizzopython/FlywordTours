@@ -30,7 +30,7 @@ export default function Hero() {
           </div>
           <figcaption className="destination">
             <MapPin size={17} aria-hidden="true" />
-            <span>{hero.destination}</span>
+            <span>{heroPhoto.name}</span>
           </figcaption>
         </figure>
       </div>

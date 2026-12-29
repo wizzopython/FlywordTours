@@ -12,11 +12,13 @@ export default function Footer() {
           <nav aria-label={copy.footerNav}>
             {navigation.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
           </nav>
-          <SocialLinks />
+          <div className="footer-contact">
+            <SocialLinks />
+            <a className="footer-phone" href={`tel:${site.officePhone.replace(/[^+\d]/g, '')}`}>
+              <Phone size={19} aria-hidden="true" />{copy.officePhone}<strong>{site.officePhone}</strong>
+            </a>
+          </div>
         </div>
-        <a className="footer-phone" href={`tel:${site.officePhone.replace(/[^+\d]/g, '')}`}>
-          <Phone size={19} aria-hidden="true" />{copy.officePhone}<strong>{site.officePhone}</strong>
-        </a>
         <p className="disclaimer">{copy.footerDisclaimer}</p>
         <a className="footer-credits" href={links.photoCredits}>{copy.photoCredits}</a>
       </div>

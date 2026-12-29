@@ -13,11 +13,11 @@ function commonsPhoto({ file, widths, height, sourceFile, author, license, licen
 }
 
 export const heroPhoto = commonsPhoto({
-  name: 'Yerevan and Mount Ararat',
-  file: 'yerevan', widths: [640, 960, 1600, 2400], height: 1600,
-  alt: 'Snow-covered Mount Ararat rises behind the Yerevan skyline and the city’s opera house.',
-  sourceFile: 'Mount_Ararat_and_the_Yerevan_skyline.jpg',
-  author: 'Serouj Ourishian', license: 'CC BY-SA 3.0', licensePath: 'by-sa/3.0',
+  name: 'Tatev Monastery, Armenia',
+  file: 'tatev-gorge', widths: [640, 960, 1600, 2400], height: 1277,
+  alt: 'Tatev Monastery on the edge of a cliff above the green Vorotan gorge, with mountains behind it.',
+  sourceFile: 'Monasterio_de_Tatev,_Armenia,_2016-10-01,_DD_86-88_HDR.jpg',
+  author: 'Diego Delso', license: 'CC BY-SA 4.0', licensePath: 'by-sa/4.0',
 })
 
 export const tourPhotos = [
@@ -34,7 +34,7 @@ export const tourPhotos = [
     author: 'Armenak Margarian', license: 'CC BY-SA 4.0', licensePath: 'by-sa/4.0',
   }),
   commonsPhoto({
-    name: 'Tatev Monastery', file: 'tatev', widths: [360, 720], height: 478,
+    name: 'Inside Tatev Monastery', file: 'tatev', widths: [360, 720], height: 478,
     alt: 'A stone arch and church tower at the entrance to Tatev Monastery.',
     sourceFile: 'Tatev_Monastery,_Tatev,_Armenia.jpg',
     author: 'Vyacheslav Argenberg', license: 'CC BY 4.0', licensePath: 'by/4.0',
