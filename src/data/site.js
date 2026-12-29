@@ -1,4 +1,4 @@
-﻿export const site = {
+export const site = {
   name: 'Flyworld Tours & Services',
   wordmark: 'Flyworld',
   wordmarkSuffix: 'Tours & Services',
@@ -6,22 +6,23 @@
   description: 'Plan your trip to Armenia with Flyworld Tours & Services. Get help with visa applications, airport pickup, accommodation, documents and tours.',
   language: 'en',
   offices: [
-    { country: 'Armenia', address: '', mapsUrl: '' }, // TODO: Add the Armenia office address and Google Maps link.
+    {
+      country: 'Armenia',
+      address: '29 Sebastia Street, Yerevan, Armenia',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=40.182950%2C44.460683',
+      mapEmbedUrl: 'https://www.google.com/maps?q=40.182950%2C44.460683&z=16&hl=en&output=embed',
+      directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=40.182950%2C44.460683',
+      listingUrl: 'https://yandex.com/navi/org/flyworld_tours/171538296227',
+    },
     { country: 'India', address: '', mapsUrl: '' }, // TODO: Add the India office address and Google Maps link.
     { country: 'Oman', address: '', mapsUrl: '' }, // TODO: Add the Oman office address and Google Maps link.
   ],
-  // Numbers supplied in the client’s Instagram post and not yet confirmed.
-  phones: [
-    { id: 'armenia-office', label: 'Armenia office', number: '+374 77908199' },
-    { id: 'armenia-contact', label: 'Armenia contact', number: '+374 95 013370' },
-    { id: 'india-contact', label: 'India contact', number: '+91 99839 25027' },
-  ],
-  whatsappNumber: '+91 99839 25027', // TODO: Confirm which number receives WhatsApp enquiries.
-  quickCallOffice: 'india-contact',
-  email: '', // TODO: Add the client email address.
+  // Approved WhatsApp number. The first entry is the default.
+  whatsappContacts: [{ label: 'WhatsApp', number: '+374 77 908199' }],
+  email: 'flyworldtours73@gmail.com', // Published on the client's Facebook page.
   openingHours: '', // TODO: Add confirmed opening hours.
   domain: '', // TODO: Add the production site origin for canonical and absolute Open Graph URLs.
-  logo: '/flyworld-logo.webp', // Instagram profile artwork. TODO: Replace with the client's original file when supplied.
+  logo: '/flyworld-logo.webp', // From the client's YouTube channel artwork.
   clientPhotos: {
     maleHostel: { src: '', alt: '', width: 0, height: 0 }, // TODO: Add an approved photo of the male hostel.
     femaleHostel: { src: '', alt: '', width: 0, height: 0 }, // TODO: Add an approved photo of the female hostel.
@@ -32,10 +33,11 @@
   },
   socials: [
     { label: 'Instagram', url: 'https://www.instagram.com/flyworldtours73' },
-    { label: 'Facebook', url: 'https://www.facebook.com/share/1BgWB1thVs' },
+    { label: 'Facebook', url: 'https://www.facebook.com/share/1KW9T88BtF/?mibextid=wwXIfr' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@flyworldtours73' },
   ],
   favicon: '/flyworld-icon.png',
-  shareImage: '/share.png',
+  shareImage: '/share.jpg',
   shareImageAlt: 'Flyworld Tours & Services — Travel and support in Armenia',
 }
 
@@ -55,6 +57,7 @@ export const links = {
   contact: '#contact',
   photoCredits: '/photo-credits.html',
   whatsapp: 'https://wa.me/',
+  enquiryApi: '/api/enquiries',
 }
 
 export const copy = {
@@ -65,15 +68,18 @@ export const copy = {
   mobileActions: 'Quick contact',
   whatsapp: 'WhatsApp',
   chat: 'Chat on WhatsApp',
-  call: 'Call',
+  enquiry: 'Send an enquiry',
   offices: 'Our offices',
   officeMap: 'Google Maps',
-  officeMapLabel: (country) => `Google Maps — ${country} office`,
-  phoneHeading: 'Call us',
+  officeMapTitle: 'Map showing the Flyworld office in Yerevan',
+  officeDirections: 'Get directions',
+  officeListing: 'View on Yandex Maps',
+  quickServices: 'Popular services',
+  whereToFindUs: 'Visit our Armenia office',
   hours: 'Opening hours',
   footerNav: 'Explore',
   socialNav: 'Follow us',
-  serviceAction: 'Ask on WhatsApp',
+  serviceAction: 'Ask about this service',
   photoCredits: 'Photo credits',
   photoEdits: 'Photographs resized for the web.',
   backToFlyworld: 'Back to Flyworld',
@@ -109,9 +115,23 @@ export const navigation = [
   { label: 'Contact', href: links.contact },
 ]
 
+export const quickServices = [
+  { label: 'Visa support', href: links.visa, icon: 'visa' },
+  { label: 'Airport pickup', href: links.arrival, icon: 'arrival' },
+  { label: 'Accommodation', href: links.stay, icon: 'stay' },
+  { label: 'Job assistance', href: links.jobs, icon: 'jobs' },
+  { label: 'Documents', href: links.documents, icon: 'documents' },
+  { label: 'Tours', href: links.tours, icon: 'tours' },
+]
+
 export const formCopy = {
-  instruction: 'WhatsApp will open with your enquiry ready to review. Press Send there to contact us.',
-  submit: 'Continue to WhatsApp',
+  instruction: 'Flyworld will use these details to respond to your enquiry. Please leave out passport numbers and other sensitive information.',
+  submit: 'Submit enquiry',
+  pending: 'Submitting…',
+  success: 'Your enquiry has been received.',
+  unavailable: 'Online enquiries are temporarily unavailable. Please use the contact links on this page.',
+  failed: 'We could not confirm that your enquiry was saved. Please check your connection or contact Flyworld directly.',
+  invalidLength: 'This entry is too long.',
   name: 'Name',
   namePlaceholder: 'Your name',
   phone: 'Phone number',
@@ -125,7 +145,4 @@ export const formCopy = {
   invalidPhone: 'Enter a phone number with 7 to 15 digits.',
   invalidService: 'Choose a service.',
   invalidDate: 'Enter a valid travel date.',
-  greeting: 'Hello Flyworld, I’d like to make an enquiry.',
-  travelDateLabel: 'Travel date',
-  messageLabel: 'Message',
 }

@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { heroPhoto, tourPhotos } from './src/data/photos.js'
+import { monasteryPhoto, heroPhoto, tourPhotos } from './src/data/photos.js'
 import { copy, links, site } from './src/data/site.js'
 
 export default defineConfig({
@@ -75,7 +75,7 @@ function photoCreditsTags() {
         { tag: 'p', children: escapeText(copy.photoEdits) },
         {
           tag: 'ul',
-          children: [heroPhoto, ...tourPhotos].map((photo) => ({
+          children: [heroPhoto, ...tourPhotos, monasteryPhoto].map((photo) => ({
             tag: 'li',
             children: [
               { tag: 'strong', children: escapeText(photo.name) },

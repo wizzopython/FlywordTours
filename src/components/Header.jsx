@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Menu, Plane, X } from 'lucide-react'
 import { copy, links, navigation, site } from '../data/site.js'
 import { WhatsAppButton } from './Button.jsx'
+import { whatsappUrl } from '../lib/whatsapp.js'
 
 export function Wordmark() {
   return (
@@ -17,6 +18,7 @@ export function Wordmark() {
 }
 
 export default function Header() {
+  const contactLabel = whatsappUrl() ? copy.whatsapp : copy.enquiry
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
 
@@ -56,9 +58,9 @@ export default function Header() {
         </button>
         <nav id="main-nav" className={`main-nav ${open ? 'is-open' : ''}`} aria-label={copy.navLabel}>
           {navigation.map(({ label, href }) => <a key={href} href={href} onClick={followLink}>{label}</a>)}
-          <WhatsAppButton className="menu-whatsapp">{copy.whatsapp}</WhatsAppButton>
+          <WhatsAppButton className="menu-whatsapp" onClick={() => setOpen(false)}>{contactLabel}</WhatsAppButton>
         </nav>
-        <WhatsAppButton className="header-whatsapp">{copy.whatsapp}</WhatsAppButton>
+        <WhatsAppButton className="header-whatsapp">{contactLabel}</WhatsAppButton>
       </div>
     </header>
   )

@@ -1,15 +1,14 @@
-import { Check } from 'lucide-react'
+import { Check, MapPin } from 'lucide-react'
 import { DestinationImage } from '../components/DestinationPhoto.jsx'
 import ServiceLink from '../components/ServiceLink.jsx'
 import { tourPhotos } from '../data/photos.js'
 import { tours } from '../data/services.js'
 import { links } from '../data/site.js'
 
-const gallerySizes = [
-  '(min-width: 80rem) 590px, (min-width: 56rem) 49vw, 94vw',
-  '(min-width: 80rem) 590px, (min-width: 56rem) 49vw, (min-width: 39rem) 31vw, 39vw',
-  '(min-width: 80rem) 295px, (min-width: 56rem) 24vw, (min-width: 39rem) 31vw, 39vw',
-]
+const half = '(min-width: 80rem) 600px, (min-width: 39rem) 50vw, 94vw'
+const quarter = '(min-width: 80rem) 300px, (min-width: 39rem) 25vw, 47vw'
+const full = '(min-width: 80rem) 1200px, 94vw'
+const gallerySizes = [half, half, quarter, quarter, full]
 
 export default function Tours() {
   return (
@@ -32,9 +31,9 @@ export default function Tours() {
           {tourPhotos.map((photo, index) => (
             <figure key={photo.name} className="tour-photo">
               <div className="tour-photo-frame">
-                <DestinationImage photo={photo} sizes={gallerySizes[Math.min(index, 2)]} />
+                <DestinationImage photo={photo} sizes={gallerySizes[index]} />
               </div>
-              <figcaption>{photo.name}</figcaption>
+              <figcaption><MapPin size={15} aria-hidden="true" />{photo.name}</figcaption>
             </figure>
           ))}
         </div>

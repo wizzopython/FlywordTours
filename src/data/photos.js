@@ -45,4 +45,17 @@ export const tourPhotos = [
     sourceFile: 'Sharambeyan_Dilijan.jpg',
     author: 'Shaun Dunphy', license: 'CC BY-SA 2.0', licensePath: 'by-sa/2.0',
   }),
+  commonsPhoto({
+    name: 'Republic Square, Yerevan', file: 'republic-square', widths: [480, 960, 1600], height: 1200,
+    alt: 'Lit arches, a clock tower and fountains in Yerevan’s Republic Square at night.',
+    sourceFile: 'Republic_Square_at_night,_Yerevan.jpg',
+    author: 'GeoO', license: 'CC BY-SA 4.0', licensePath: 'by-sa/4.0',
+  }),
 ]
+
+export const monasteryPhoto = commonsPhoto({
+  name: 'Khor Virap', file: 'khor-virap', widths: [480, 960, 1600], height: 1067,
+  alt: 'Khor Virap monastery sits on a hill beyond vineyards, with snow-covered Mount Ararat behind it.',
+  sourceFile: 'Khor_Virap.jpg',
+  author: 'Maks Karochkin', license: 'CC BY 2.0', licensePath: 'by/2.0',
+})

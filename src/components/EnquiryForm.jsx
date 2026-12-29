@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { enquiryServiceGroups, enquiryServices } from '../data/services.js'
-import { formCopy as copy } from '../data/site.js'
-import { enquiryMessage, whatsappUrl } from '../lib/whatsapp.js'
+import { Send } from 'lucide-react'
+import { enquiryServiceGroups } from '../data/services.js'
+import { formCopy as copy, links } from '../data/site.js'
+import { enquiryLimits, validateEnquiry } from '../lib/enquiry.js'
 import Button from './Button.jsx'
-import WhatsAppIcon from './WhatsAppIcon.jsx'
 
 function Field({ name, label, error, children }) {
   return (
@@ -18,30 +18,49 @@ function Field({ name, label, error, children }) {
 export default function EnquiryForm() {
   const [errors, setErrors] = useState({})
   const [ready, setReady] = useState(false)
+  const [status, setStatus] = useState('')
+  const saving = useRef(false)
   const invalidField = useRef(null)
 
   useEffect(() => { setReady(true) }, [])
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
+    if (saving.current) return
     const form = event.currentTarget
-    const values = Object.fromEntries(Array.from(new FormData(form), ([key, value]) => [key, value.trim()]))
-    const nextErrors = {}
-    if (!values.name) nextErrors.name = copy.invalidName
-    if (!/^\+?[\d\s().-]+$/.test(values.phone) || !/^\d{7,15}$/.test(values.phone.replace(/\D/g, ''))) {
-      nextErrors.phone = copy.invalidPhone
-    }
-    if (!enquiryServices.includes(values.service)) nextErrors.service = copy.invalidService
-    if (form.elements.travelDate.validity.badInput) nextErrors.travelDate = copy.invalidDate
+    const inputs = Object.fromEntries(new FormData(form))
+    const { values, errors: nextErrors } = validateEnquiry(inputs)
+    if (form.elements.travelDate.validity.badInput) nextErrors.travelDate = 'invalidDate'
     const firstInvalid = Object.keys(nextErrors)[0]
-    setErrors(nextErrors)
+    setStatus('')
+    setErrors(Object.fromEntries(Object.entries(nextErrors).map(([field, error]) => [field, copy[error]])))
     if (firstInvalid) {
       invalidField.current = form.elements[firstInvalid]
       requestAnimationFrame(() => invalidField.current?.focus())
       return
     }
     invalidField.current = null
-    window.open(whatsappUrl(enquiryMessage(values)), '_blank', 'noopener,noreferrer')
+    saving.current = true
+    setStatus('pending')
+    try {
+      const response = await fetch(links.enquiryApi, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...values, website: inputs.website }),
+      })
+      if ([404, 405, 503].includes(response.status)) {
+        setStatus('unavailable')
+      } else if (response.status === 201 && (await response.json()).saved === true) {
+        form.reset()
+        setStatus('success')
+      } else {
+        setStatus('failed')
+      }
+    } catch {
+      setStatus('failed')
+    } finally {
+      saving.current = false
+    }
   }
 
   function props(name) {
@@ -55,12 +74,12 @@ export default function EnquiryForm() {
 
   return (
     <form className="enquiry-form" onSubmit={submit} noValidate aria-describedby="enquiry-instruction">
-      <div className="form-grid">
+      <fieldset className="form-grid" disabled={status === 'pending'}>
         <Field name="name" label={copy.name} error={errors.name}>
-          <input {...props('name')} type="text" placeholder={copy.namePlaceholder} autoComplete="name" required />
+          <input {...props('name')} type="text" maxLength={enquiryLimits.name} placeholder={copy.namePlaceholder} autoComplete="name" required />
         </Field>
         <Field name="phone" label={copy.phone} error={errors.phone}>
-          <input {...props('phone')} type="tel" placeholder={copy.phonePlaceholder} autoComplete="tel" required />
+          <input {...props('phone')} type="tel" maxLength={enquiryLimits.phone} placeholder={copy.phonePlaceholder} autoComplete="tel" required />
         </Field>
         <Field name="service" label={copy.service} error={errors.service}>
           <select {...props('service')} defaultValue="" required>
@@ -76,11 +95,13 @@ export default function EnquiryForm() {
           <input {...props('travelDate')} type="date" />
         </Field>
         <Field name="message" label={copy.message} error={errors.message}>
-          <textarea {...props('message')} rows={3} placeholder={copy.messagePlaceholder} />
+          <textarea {...props('message')} rows={3} maxLength={enquiryLimits.message} placeholder={copy.messagePlaceholder} />
         </Field>
-      </div>
+      </fieldset>
+      <input name="website" type="text" hidden tabIndex={-1} autoComplete="off" />
       <p id="enquiry-instruction">{copy.instruction}</p>
-      <Button type="submit" disabled={!ready}><WhatsAppIcon />{copy.submit}</Button>
+      <Button type="submit" disabled={!ready || status === 'pending'}><Send size={17} aria-hidden="true" />{status === 'pending' ? copy.pending : copy.submit}</Button>
+      <div className="enquiry-status" role="status">{status && status !== 'pending' && copy[status]}</div>
     </form>
   )
 }

@@ -1,14 +1,16 @@
-import { ArrowDown, MapPin, Plane } from 'lucide-react'
+import { ArrowDown, BedDouble, BriefcaseBusiness, CarFront, FileText, MapPin, Mountain, Plane, Stamp } from 'lucide-react'
 import Button, { WhatsAppButton } from '../components/Button.jsx'
 import { DestinationImage } from '../components/DestinationPhoto.jsx'
 import { heroPhoto } from '../data/photos.js'
-import { copy, links } from '../data/site.js'
+import { copy, links, quickServices } from '../data/site.js'
+
+const icons = { visa: Stamp, arrival: CarFront, stay: BedDouble, jobs: BriefcaseBusiness, documents: FileText, tours: Mountain }
 
 export default function Hero() {
   const { hero } = copy
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-grid">
+      <div className="hero-stage">
         <div className="hero-content">
           <div className="route" aria-label={hero.routeLabel}>
             <span><span className="route-origin" aria-hidden="true" />{hero.origins}</span>
@@ -24,7 +26,7 @@ export default function Hero() {
         </div>
         <figure className="hero-art">
           <div className="hero-photo">
-            <DestinationImage photo={heroPhoto} sizes="(min-width: 56rem) 57vw, 100vw" eager />
+            <DestinationImage photo={heroPhoto} sizes="100vw" eager />
           </div>
           <figcaption className="destination">
             <MapPin size={17} aria-hidden="true" />
@@ -32,6 +34,12 @@ export default function Hero() {
           </figcaption>
         </figure>
       </div>
+      <nav className="wrap quick-services" aria-label={copy.quickServices}>
+        {quickServices.map(({ label, href, icon }) => {
+          const Icon = icons[icon]
+          return <a key={href} href={href}><Icon size={26} strokeWidth={1.75} aria-hidden="true" /><span>{label}</span></a>
+        })}
+      </nav>
     </section>
   )
 }

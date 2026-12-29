@@ -1,4 +1,4 @@
-﻿export const faq = {
+export const faq = {
   heading: 'Frequently asked questions',
   description: 'Answers for travellers planning a trip to Armenia.',
   questions: [
@@ -7,6 +7,6 @@
     { question: 'Can I arrange airport pickup before I travel?', answer: 'Yes. Contact Flyworld with your arrival plans to discuss airport pickup and help with your first days in Armenia.' },
     { question: 'What accommodation can I ask about?', answer: 'Flyworld can help with male and female hostel options and accommodation for couples. Share your travel dates and who’s coming.' },
     { question: 'Can Flyworld help me find work?', answer: 'Flyworld offers job opportunity guidance, candidate assistance, interview coordination and employer communication support. Employment is not guaranteed.' },
-    { question: 'Do you work with travel agents?', answer: 'Yes. Travel agents can contact Flyworld on WhatsApp to discuss visa application support, arrivals, accommodation and tours for their clients.' },
+    { question: 'Do you work with travel agents?', answer: 'Yes. Travel agents can contact Flyworld to discuss visa application support, arrivals, accommodation and tours for their clients.' },
   ],
 }
