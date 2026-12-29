@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.npm-cache/
+.vercel/
+.verification/
+/.env*
+!/.env.example
+/CODEX_PROMPT.md
+/*.ogg
