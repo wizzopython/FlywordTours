@@ -1,5 +1,5 @@
-import { Check, MapPin } from 'lucide-react'
-import { DestinationImage } from '../components/DestinationPhoto.jsx'
+import { Check } from 'lucide-react'
+import { DestinationImage, PhotoCaption } from '../components/DestinationPhoto.jsx'
 import ServiceLink from '../components/ServiceLink.jsx'
 import { tourPhotos } from '../data/photos.js'
 import { tours } from '../data/services.js'
@@ -33,7 +33,7 @@ export default function Tours() {
               <div className="tour-photo-frame">
                 <DestinationImage photo={photo} sizes={gallerySizes[index]} />
               </div>
-              <figcaption><MapPin size={15} aria-hidden="true" />{photo.name}</figcaption>
+              <PhotoCaption photo={photo} />
             </figure>
           ))}
         </div>

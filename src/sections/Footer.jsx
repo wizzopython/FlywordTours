@@ -1,7 +1,7 @@
 import { Phone } from 'lucide-react'
 import { Wordmark } from '../components/Header.jsx'
 import SocialLinks from '../components/SocialLinks.jsx'
-import { copy, links, navigation, site } from '../data/site.js'
+import { copy, site } from '../data/site.js'
 
 export default function Footer() {
   return (
@@ -9,9 +9,6 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-top">
           <Wordmark />
-          <nav aria-label={copy.footerNav}>
-            {navigation.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
-          </nav>
           <div className="footer-contact">
             <SocialLinks />
             <a className="footer-phone" href={`tel:${site.officePhone.replace(/[^+\d]/g, '')}`}>
@@ -20,7 +17,6 @@ export default function Footer() {
           </div>
         </div>
         <p className="disclaimer">{copy.footerDisclaimer}</p>
-        <a className="footer-credits" href={links.photoCredits}>{copy.photoCredits}</a>
       </div>
     </footer>
   )

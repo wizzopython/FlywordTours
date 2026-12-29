@@ -1,6 +1,6 @@
-import { ArrowDown, BedDouble, BriefcaseBusiness, CarFront, FileText, MapPin, Mountain, Plane, Stamp } from 'lucide-react'
+import { ArrowDown, BedDouble, BriefcaseBusiness, CarFront, FileText, Mountain, Plane, Stamp } from 'lucide-react'
 import Button, { WhatsAppButton } from '../components/Button.jsx'
-import { DestinationImage } from '../components/DestinationPhoto.jsx'
+import { DestinationImage, PhotoCaption } from '../components/DestinationPhoto.jsx'
 import { heroPhoto } from '../data/photos.js'
 import { copy, links, quickServices } from '../data/site.js'
 
@@ -28,10 +28,7 @@ export default function Hero() {
           <div className="hero-photo">
             <DestinationImage photo={heroPhoto} sizes="100vw" eager />
           </div>
-          <figcaption className="destination">
-            <MapPin size={17} aria-hidden="true" />
-            <span>{heroPhoto.name}</span>
-          </figcaption>
+          <PhotoCaption photo={heroPhoto} className="destination" />
         </figure>
       </div>
       <nav className="wrap quick-services" aria-label={copy.quickServices}>

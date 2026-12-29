@@ -60,8 +60,8 @@ svg { flex-shrink: 0; }
 .menu-toggle { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: .4rem; }
 .main-nav { display: none; }
 .main-nav.is-open { display: grid; gap: .15rem; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--header-height) - var(--bar-height)); overflow-y: auto; background: var(--color-snow); border-bottom: 1px solid var(--line); padding: .55rem 1.25rem 1rem; }
-.main-nav > a:not(.button), .footer nav a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
-.main-nav > a:not(.button):hover, .footer nav a:hover { text-decoration: underline; text-underline-offset: .23em; }
+.main-nav > a:not(.button) { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
+.main-nav > a:not(.button):hover { text-decoration: underline; text-underline-offset: .23em; }
 .menu-whatsapp { justify-self: start; margin-top: .4rem; }
 .header-whatsapp.button { display: none; }
 
@@ -93,8 +93,11 @@ svg { flex-shrink: 0; }
 .hero-art { position: relative; min-width: 0; }
 .hero-photo { position: relative; aspect-ratio: 5 / 4; background: #0f2a6b; }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 22% 50%; }
-.destination, .tour-photo figcaption { position: absolute; display: flex; align-items: center; gap: .4rem; padding: .45rem .75rem; border-radius: .55rem; color: var(--color-snow); background: var(--color-navy); font-weight: 700; line-height: 1.25; }
+.destination, .tour-photo figcaption { position: absolute; border-radius: .55rem; color: var(--color-snow); background: var(--color-navy); font-weight: 700; line-height: 1.25; }
 .destination { display: none; font-size: .85rem; }
+figcaption a { position: relative; display: flex; align-items: center; gap: .4rem; padding: .45rem .75rem; text-decoration: none; }
+figcaption a::after { content: ''; position: absolute; inset: -.5rem 0; }
+figcaption a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .destination svg, .tour-photo figcaption svg { color: #8fc1ff; }
 .quick-services { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1rem; padding: .4rem; border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
 .quick-services a { display: grid; justify-items: center; align-content: center; gap: .5rem; min-height: 6rem; padding: .75rem .25rem; border-radius: .75rem; font-size: .8rem; font-weight: 750; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color .18s; }
@@ -254,12 +257,9 @@ svg { flex-shrink: 0; }
 
 .footer { background: #00082d; color: #e3ebfa; padding-block: 1.75rem; }
 .footer-top { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.8rem; }
-.footer nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.footer nav a { gap: .2rem; font-size: .94rem; }
 .footer-phone { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .1rem .5rem; min-height: 2.75rem; text-decoration: none; }
 .footer-phone:hover { text-decoration: underline; text-underline-offset: .2em; }
 .footer-phone svg { color: #8fc1ff; }
-.footer-credits { display: inline-flex; align-items: center; min-height: 2.75rem; color: #c0cdea; font-size: .88rem; }
 .credits-page { max-width: 47rem; padding-block: 2rem 3rem; }
 .credits-page h1 { margin-block: 1rem .5rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
 .credits-page ul { margin-top: 1rem; border-top: 1px solid var(--line); }
@@ -303,7 +303,7 @@ svg { flex-shrink: 0; }
 }
 
 @media (min-width: 56rem) {
-  .footer-contact { display: flex; flex: 1 0 100%; justify-content: space-between; gap: 1rem; }
+  .footer-contact { display: grid; justify-items: end; }
   .contact-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contact-tiles li:last-child:nth-child(odd) { grid-column: auto; }
   :root { --header-height: 4.75rem; --bar-height: 0px; }
@@ -330,10 +330,6 @@ svg { flex-shrink: 0; }
 
 @media (min-width: 72rem) {
   .ticket-content { padding: 1.5rem 1.75rem .75rem; }
-}
-
-@media (min-width: 78rem) {
-  .footer-contact { display: grid; flex: none; justify-items: end; gap: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

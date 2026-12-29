@@ -1,5 +1,5 @@
-import { Check, MapPin } from 'lucide-react'
-import { DestinationImage } from '../components/DestinationPhoto.jsx'
+import { Check } from 'lucide-react'
+import { DestinationImage, PhotoCaption } from '../components/DestinationPhoto.jsx'
 import { monasteryPhoto } from '../data/photos.js'
 import { why } from '../data/services.js'
 import { links, site } from '../data/site.js'
@@ -13,7 +13,7 @@ export default function Why() {
       <div className="wrap why-layout">
         <figure className="tour-photo why-photo">
           <DestinationImage photo={monasteryPhoto} sizes="(min-width: 80rem) 500px, (min-width: 56rem) 42vw, 94vw" />
-          <figcaption><MapPin size={15} aria-hidden="true" />{monasteryPhoto.name}</figcaption>
+          <PhotoCaption photo={monasteryPhoto} />
         </figure>
         <div>
           <h2 id="why-title">{why.heading}</h2>

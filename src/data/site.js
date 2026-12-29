@@ -84,7 +84,6 @@ export const copy = {
   quickServices: 'Popular services',
   whereToFindUs: 'Visit our Armenia office',
   hours: 'Opening hours',
-  footerNav: 'Explore',
   officePhone: 'Armenia office',
   socialNav: 'Follow us',
   serviceAction: 'Ask about this service',
