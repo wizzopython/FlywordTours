@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu, Plane, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { copy, links, navigation, site } from '../data/site.js'
 import { WhatsAppButton } from './Button.jsx'
 import { whatsappUrl } from '../lib/whatsapp.js'
@@ -7,12 +7,8 @@ import { whatsappUrl } from '../lib/whatsapp.js'
 export function Wordmark() {
   return (
     <a className="wordmark" href={links.home}>
-      {site.logo ? (
-        <img className="wordmark-logo" src={site.logo} alt="" width="54" height="54" />
-      ) : (
-        <span className="wordmark-icon"><Plane size={21} aria-hidden="true" /></span>
-      )}
-      <span className="wordmark-text">{site.wordmark}{' '}<small>{site.wordmarkSuffix}</small></span>
+      <img className="wordmark-logo" src={site.logo} alt="" width="58" height="58" />
+      <img className="wordmark-text" src={site.logoText} alt={site.name} width="753" height="220" />
     </a>
   )
 }

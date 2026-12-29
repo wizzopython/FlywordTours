@@ -1,5 +1,6 @@
-import { ArrowUpRight, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
 import { Wordmark } from '../components/Header.jsx'
+import SocialLinks from '../components/SocialLinks.jsx'
 import { copy, links, navigation, site } from '../data/site.js'
 
 export default function Footer() {
@@ -11,11 +12,7 @@ export default function Footer() {
           <nav aria-label={copy.footerNav}>
             {navigation.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
           </nav>
-          <nav aria-label={copy.socialNav}>
-            {site.socials.map(({ label, url }) => (
-              <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight size={15} aria-hidden="true" /></a>
-            ))}
-          </nav>
+          <SocialLinks />
         </div>
         <ul className="footer-phones" aria-label={copy.phoneNav}>
           {site.phones.map(({ label, number }) => (

@@ -1,9 +1,7 @@
 export const site = {
   name: 'Flyworld Tours & Services',
-  wordmark: 'Flyworld',
-  wordmarkSuffix: 'Tours & Services',
   title: 'Flyworld Tours & Services | Travel & Support in Armenia',
-  description: 'Plan your trip to Armenia with Flyworld Tours & Services. Get help with visa applications, airport pickup, accommodation, documents and tours.',
+  description: 'Plan your trip to Armenia with Flyworld Tours & Services. Get help with visa and TRC applications, airport pickup, accommodation, documents and tours.',
   language: 'en',
   offices: [
     {
@@ -18,8 +16,8 @@ export const site = {
     { country: 'Oman', address: '', mapsUrl: '' }, // TODO: Add the Oman office address and Google Maps link.
   ],
   // Approved WhatsApp number. The WhatsApp buttons use the first entry.
-  whatsappContacts: [{ label: 'WhatsApp', number: '+374 77 908199' }],
-  // Phone numbers shown in the footer only. These are not WhatsApp numbers.
+  whatsappContacts: [{ label: 'WhatsApp', number: '+374 95 013370' }],
+  // Phone numbers shown in the footer only.
   phones: [
     { label: 'Armenia', number: '+374 95 013370' },
     { label: 'India', number: '+91 99839 25027' },
@@ -27,7 +25,8 @@ export const site = {
   email: 'flyworldtours73@gmail.com', // Published on the client's Facebook page.
   openingHours: '', // TODO: Add confirmed opening hours.
   domain: '', // TODO: Add the production site origin for canonical and absolute Open Graph URLs.
-  logo: '/flyworld-logo.webp', // From the client's YouTube channel artwork.
+  logo: '/flyworld-logo.webp', // Round badge from the client's logo file.
+  logoText: '/flyworld-wordmark.webp', // "flyworldtours Travel Services" from the client's logo file.
   clientPhotos: {
     maleHostel: { src: '', alt: '', width: 0, height: 0 }, // TODO: Add an approved photo of the male hostel.
     femaleHostel: { src: '', alt: '', width: 0, height: 0 }, // TODO: Add an approved photo of the female hostel.
@@ -40,6 +39,8 @@ export const site = {
     { label: 'Instagram', url: 'https://www.instagram.com/flyworldtours73' },
     { label: 'Facebook', url: 'https://www.facebook.com/share/1KW9T88BtF/?mibextid=wwXIfr' },
     { label: 'YouTube', url: 'https://www.youtube.com/@flyworldtours73' },
+    { label: 'Google', url: 'https://www.google.com/maps/search/?api=1&query=40.182950%2C44.460683' },
+    { label: 'Yandex', url: 'https://yandex.com/navi/org/flyworld_tours/171538296227' },
   ],
   favicon: '/flyworld-icon.png',
   shareImage: '/share.jpg',
@@ -97,7 +98,7 @@ export const copy = {
     destination: 'Yerevan, Armenia',
     heading: 'Your travel & support partner in Armenia',
     accent: 'in Armenia',
-    description: 'Get help with your visa application, airport pickup, accommodation and the practical details of arriving in Armenia.',
+    description: 'Get help with your visa or TRC application, airport pickup, accommodation and the practical details of arriving in Armenia.',
     services: 'See our services',
   },
   partners: {
@@ -114,7 +115,7 @@ export const copy = {
 }
 
 export const navigation = [
-  { label: 'Visa', href: links.visa },
+  { label: 'Visa & TRC', href: links.visa },
   { label: 'Services', href: links.services },
   { label: 'Tours', href: links.tours },
   { label: 'FAQ', href: links.faq },
@@ -122,7 +123,7 @@ export const navigation = [
 ]
 
 export const quickServices = [
-  { label: 'Visa support', href: links.visa, icon: 'visa' },
+  { label: 'Visa & TRC', href: links.visa, icon: 'visa' },
   { label: 'Airport pickup', href: links.arrival, icon: 'arrival' },
   { label: 'Accommodation', href: links.stay, icon: 'stay' },
   { label: 'Job assistance', href: links.jobs, icon: 'jobs' },

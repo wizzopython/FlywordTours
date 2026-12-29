@@ -1,9 +1,10 @@
-﻿export const visa = {
-  heading: 'Visa services',
-  description: 'Get help preparing your documents and completing the application process for travel to Armenia.',
+export const visa = {
+  heading: 'Visa & TRC support',
+  description: 'Get help preparing your documents and completing visa and Temporary Residence Card (TRC) applications for Armenia.',
   tickets: [
     { name: '21-Day Visa Assistance', duration: '21', unit: 'Days', description: 'Get help preparing your application for a shorter stay in Armenia.' },
     { name: '120-Day Visa Assistance', duration: '120', unit: 'Days', description: 'Ask about the paperwork and application steps for a longer stay.' },
+    { name: 'TRC Assistance', duration: 'TRC', unit: 'Residence', description: 'Get help with the documents and application steps for a Temporary Residence Card in Armenia.' },
   ],
   items: ['Visa Documentation Guidance', 'Visa Application Support'],
 }

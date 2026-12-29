@@ -1,6 +1,7 @@
-import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
+import { Mail, MapPin } from 'lucide-react'
 import Button from '../components/Button.jsx'
 import EnquiryForm from '../components/EnquiryForm.jsx'
+import SocialLinks from '../components/SocialLinks.jsx'
 import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 import { copy, links, site } from '../data/site.js'
 import { whatsappUrl } from '../lib/whatsapp.js'
@@ -15,11 +16,7 @@ export default function Contact() {
             <h2 id="contact-title">{copy.contact.heading}</h2>
             <p>{copy.contact.description}</p>
           </div>
-          <ul className="contact-socials" aria-label={copy.socialNav}>
-            {site.socials.map(({ label, url }) => (
-              <li key={label}><a href={url} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight size={15} aria-hidden="true" /></a></li>
-            ))}
-          </ul>
+          <SocialLinks />
         </div>
         <ul className="contact-tiles">
           {site.whatsappContacts.map((contact) => (
