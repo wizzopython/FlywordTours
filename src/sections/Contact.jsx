@@ -1,7 +1,6 @@
-import { Mail, MapPin } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import Button from '../components/Button.jsx'
 import EnquiryForm from '../components/EnquiryForm.jsx'
-import SocialLinks from '../components/SocialLinks.jsx'
 import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 import { copy, links, site } from '../data/site.js'
 import { whatsappUrl } from '../lib/whatsapp.js'
@@ -11,20 +10,20 @@ export default function Contact() {
   return (
     <section className="section contact" id={links.contact.slice(1)} tabIndex={-1} aria-labelledby="contact-title">
       <div className="wrap">
-        <div className="contact-head">
-          <div className="section-intro">
-            <h2 id="contact-title">{copy.contact.heading}</h2>
-            <p>{copy.contact.description}</p>
-          </div>
-          <SocialLinks />
+        <div className="section-intro">
+          <h2 id="contact-title">{copy.contact.heading}</h2>
+          <p>{copy.contact.description}</p>
         </div>
         <ul className="contact-tiles">
           {site.whatsappContacts.map((contact) => (
             <li key={contact.number}>
               <a href={whatsappUrl(undefined, contact)} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon /><span>{contact.label}<strong>{contact.number}</strong></span>
+                <WhatsAppIcon /><span>{contact.label}<strong>{copy.whatsappAction}</strong></span>
               </a>
             </li>
+          ))}
+          {site.phones.map(({ label, number }) => (
+            <li key={label}><a href={`tel:${number.replace(/[^+\d]/g, '')}`}><Phone aria-hidden="true" /><span>{label}<strong>{number}</strong></span></a></li>
           ))}
           {site.email && (
             <li><a href={`mailto:${site.email}`}><Mail aria-hidden="true" /><span>{copy.emailLabel}<strong>{site.email}</strong></span></a></li>

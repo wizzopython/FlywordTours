@@ -17,11 +17,11 @@ export const site = {
   ],
   // Approved WhatsApp number. The WhatsApp buttons use the first entry.
   whatsappContacts: [{ label: 'WhatsApp', number: '+374 95 013370' }],
-  // Phone numbers shown in the footer only.
+  // Phone numbers shown as call links in the contact section.
   phones: [
-    { label: 'Armenia', number: '+374 95 013370' },
-    { label: 'India', number: '+91 99839 25027' },
+    { label: 'Call India', number: '+91 99839 25027' },
   ],
+  officePhone: '+374 77 908199', // Armenia office number. The client wants it in the footer only.
   email: 'flyworldtours73@gmail.com', // Published on the client's Facebook page.
   openingHours: '', // TODO: Add confirmed opening hours.
   domain: '', // TODO: Add the production site origin for canonical and absolute Open Graph URLs.
@@ -74,6 +74,7 @@ export const copy = {
   mobileActions: 'Quick contact',
   whatsapp: 'WhatsApp',
   chat: 'Chat on WhatsApp',
+  whatsappAction: 'Chat with us',
   enquiry: 'Send an enquiry',
   emailLabel: 'Email',
   officeMap: 'Google Maps',
@@ -84,8 +85,8 @@ export const copy = {
   whereToFindUs: 'Visit our Armenia office',
   hours: 'Opening hours',
   footerNav: 'Explore',
+  officePhone: 'Armenia office',
   socialNav: 'Follow us',
-  phoneNav: 'Phone numbers',
   serviceAction: 'Ask about this service',
   photoCredits: 'Photo credits',
   photoEdits: 'Photographs resized for the web.',

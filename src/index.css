@@ -195,8 +195,7 @@ svg { flex-shrink: 0; }
 
 .contact { color: var(--color-snow); background: var(--color-sevan); }
 .contact .section-intro p { color: #d7e5e5; }
-.contact-head { display: grid; gap: .5rem 1rem; }
-.contact-head .section-intro { margin-bottom: 0; }
+.contact .section-intro { margin-bottom: 0; }
 .social-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .social-links a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
 .social-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
@@ -256,10 +255,9 @@ svg { flex-shrink: 0; }
 .footer-top { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.8rem; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .footer nav a { gap: .2rem; font-size: .94rem; }
-.footer-phones { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: .5rem; }
-.footer-phones a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
-.footer-phones a:hover { text-decoration: underline; text-underline-offset: .23em; }
-.footer-phones svg { color: #ffd49a; }
+.footer-phone { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .1rem .5rem; min-height: 2.75rem; margin-top: .5rem; text-decoration: none; }
+.footer-phone:hover { text-decoration: underline; text-underline-offset: .2em; }
+.footer-phone svg { color: #ffd49a; }
 .footer-credits { display: inline-flex; align-items: center; min-height: 2.75rem; color: #c5d6d8; font-size: .88rem; }
 .credits-page { max-width: 47rem; padding-block: 2rem 3rem; }
 .credits-page h1 { margin-block: 1rem .5rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
@@ -300,10 +298,12 @@ svg { flex-shrink: 0; }
   .timeline li:not(:last-child)::after { right: -1rem; }
   .stay-layout, .tours-layout, .faq-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
-  .contact-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .contact-tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 @media (min-width: 56rem) {
+  .contact-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contact-tiles li:last-child:nth-child(odd) { grid-column: auto; }
   :root { --header-height: 4.75rem; --bar-height: 0px; }
   .menu-toggle, .menu-whatsapp.button, .quick-contact { display: none; }
   .main-nav, .main-nav.is-open { display: flex; position: static; overflow: visible; max-height: none; padding: 0; border: 0; gap: clamp(1rem, 2.35vw, 2.2rem); }

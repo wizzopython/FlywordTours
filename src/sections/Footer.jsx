@@ -14,11 +14,9 @@ export default function Footer() {
           </nav>
           <SocialLinks />
         </div>
-        <ul className="footer-phones" aria-label={copy.phoneNav}>
-          {site.phones.map(({ label, number }) => (
-            <li key={number}><a href={`tel:${number.replace(/[^+\d]/g, '')}`}><Phone size={16} aria-hidden="true" />{label}: {number}</a></li>
-          ))}
-        </ul>
+        <a className="footer-phone" href={`tel:${site.officePhone.replace(/[^+\d]/g, '')}`}>
+          <Phone size={19} aria-hidden="true" />{copy.officePhone}<strong>{site.officePhone}</strong>
+        </a>
         <p className="disclaimer">{copy.footerDisclaimer}</p>
         <a className="footer-credits" href={links.photoCredits}>{copy.photoCredits}</a>
       </div>
