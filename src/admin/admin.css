@@ -10,7 +10,7 @@
 .admin-filters strong { font: 800 1.9rem/1 var(--font-heading); }
 .admin-tools { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
 .admin-tools input { flex: 1 1 16rem; }
-.admin-tools input, .enquiry-actions select { min-width: 0; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid #7c8cb0; border-radius: .65rem; color: var(--color-navy); background: var(--paper); }
+.admin-tools input, .enquiry-actions select { min-width: 0; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--field-line); border-radius: .65rem; color: var(--color-ink); background: var(--paper); }
 .admin-error { margin-top: 1rem; padding: .8rem 1rem; border-radius: .65rem; color: #87172a; background: #fbe9ec; font-weight: 700; }
 .admin-note { margin-top: 1rem; color: var(--ink-muted); }
 .admin-empty { padding: 4rem 1rem; color: var(--ink-muted); text-align: center; }
@@ -25,11 +25,11 @@
 .enquiry-message { padding: .75rem .9rem; border-radius: .65rem; background: var(--mist); white-space: pre-wrap; }
 .status { flex: none; padding: .25rem .65rem; border-radius: .5rem; font-size: .85rem; font-weight: 750; }
 .status--new { color: white; background: var(--color-brand); }
-.status--contacted { background: #ffe3b8; }
-.status--closed { background: #dde5f3; }
+.status--contacted { color: var(--color-ink); background: var(--color-sky); }
+.status--closed { color: var(--color-deep); background: var(--mist); }
 .enquiry-actions { display: flex; gap: .6rem; margin-top: auto; }
 .enquiry-actions select { flex: 1; }
-.icon-button { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid #6f80a6; border-radius: .65rem; color: var(--error); }
+.icon-button { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid var(--field-line); border-radius: .65rem; color: var(--error); }
 .icon-button:hover { background: #fbe9ec; }
 .admin-login { display: grid; gap: 1.5rem; width: min(100% - 2rem, 25rem); margin: 12vh auto 2rem; padding: 2rem; border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
 .admin-login form { display: grid; }
